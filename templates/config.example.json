@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "inbox_root": "01_Inbox",
+  "default_collection": "99_other",
+  "artifact_mode": "poster_feishu",
+  "required_index_dimensions": ["topics", "methods"],
+  "index_dimensions": [
+    {"id": "organizations", "label": "机构 / 企业团队"},
+    {"id": "topics", "label": "论文主题"},
+    {"id": "benchmarks", "label": "Benchmarks"},
+    {"id": "methods", "label": "方法 / 机制"},
+    {"id": "tasks", "label": "任务 / 场景"}
+  ],
+  "arxiv": {
+    "api_url": "https://export.arxiv.org/api/query",
+    "rss_url": "https://arxiv.org/rss",
+    "rss_fallback": true,
+    "categories": ["cs.CL", "cs.LG", "cs.CV", "cs.AI"],
+    "page_size": 100,
+    "request_interval_seconds": 3.1
+  },
+  "integrations": {
+    "zotero": {
+      "local_api": "http://127.0.0.1:23119/api",
+      "poll_seconds": 15,
+      "collection_priority": [],
+      "collection_to_obsidian": {}
+    },
+    "feishu": {
+      "enabled": false,
+      "wiki_space": "my_library",
+      "wiki_node": "",
+      "public_sharing": {
+        "external_access_entity": "closed",
+        "link_share_entity": "off"
+      }
+    }
+  },
+  "topics": []
+}
