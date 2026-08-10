@@ -44,4 +44,7 @@ macOS 后台服务安装与权限配置见 [`docs/DEPLOYMENT.md`](docs/DEPLOYMEN
 
 - `scripts/`：通用 Paperflow、Zotero bridge 和安装器。
 - `templates/`：输出协议、飞书笔记协议和 Codex 自动化提示词。
+- `templates/Feishu Paper Note Template.md`：飞书精读笔记模板；按论文实际结构裁剪，不强制固定章节数量。
+- `templates/Paper Poster.html`：Obsidian 单文件 HTML Poster 模板，含三端回链、证据区和内联图占位。
+- `templates/FEISHU_FORMULA_GUIDE.md`：飞书公式写法与审计规则。
 - `docs/DEPLOYMENT.md`：部署、授权、故障排查和升级说明。

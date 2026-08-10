@@ -14,7 +14,7 @@
 python3 scripts/install.py --vault "/绝对路径/PaperLearning-Vault"
 ```
 
-安装器会创建 `00_Home/`、`01_Inbox/`、`03_Daily_Digests/`、`90_Templates/`、`99_System/`，只在目标不存在时创建配置；已有配置会备份为 `.bak`，不会静默覆盖。
+安装器会创建 `00_Home/`、`01_Inbox/`、`03_Daily_Digests/`、`90_Templates/`、`99_System/`，并安装飞书笔记模板、Poster HTML 模板和公式指南。只在目标不存在时创建配置；已有文件会备份为 `.bak`，不会静默覆盖。
 
 ## 3. 配置 Zotero 文库映射
 

@@ -21,6 +21,9 @@ FILES = {
     "templates/STAGE2_AUTOMATION_PROMPT.md": "99_System/STAGE2_AUTOMATION_PROMPT.md",
     "templates/ZOTERO_AUTOMATION_PROMPT.md": "99_System/ZOTERO_AUTOMATION_PROMPT.md",
     "templates/POSTER_GENERATION_PROMPT.md": "99_System/POSTER_GENERATION_PROMPT.md",
+    "templates/FEISHU_FORMULA_GUIDE.md": "99_System/FEISHU_FORMULA_GUIDE.md",
+    "templates/Feishu Paper Note Template.md": "90_Templates/Feishu Paper Note Template.md",
+    "templates/Paper Poster.html": "90_Templates/Paper Poster.html",
 }
 
 
