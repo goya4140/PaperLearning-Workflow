@@ -62,6 +62,10 @@ def install_launch_agent(vault: Path) -> None:
         "WorkingDirectory": str(vault),
         "RunAtLoad": True,
         "KeepAlive": True,
+        "EnvironmentVariables": {
+            "PATH": f"{Path.home() / '.local/bin'}:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+            "PYTHONUNBUFFERED": "1",
+        },
         "StandardOutPath": str(log_dir / "launchd.stdout.log"),
         "StandardErrorPath": str(log_dir / "launchd.stderr.log"),
     }

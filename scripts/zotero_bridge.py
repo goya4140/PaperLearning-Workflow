@@ -321,8 +321,9 @@ def launch_codex(job: Dict[str, Any]) -> None:
     prompt = AUTOMATION_PROMPT.read_text(encoding="utf-8")
     prompt = prompt.replace("{{PACKAGE}}", job["package"])
     prompt = prompt.replace("{{ZOTERO_ITEM_KEY}}", job["item_key"])
+    codex = Path.home() / ".local/bin/codex"
     command = [
-        "codex",
+        str(codex) if codex.is_file() else "codex",
         "exec",
         "--skip-git-repo-check",
         "--config",

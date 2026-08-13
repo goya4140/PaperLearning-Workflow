@@ -932,13 +932,25 @@ def cmd_prepare(args: argparse.Namespace) -> int:
     if pid in existing:
         print(f"Existing: {existing[pid].relative_to(VAULT)}")
         return 0
-    paper = fetch_one(pid)
-    topic = resolve_topic(config, args.topic) if args.topic else choose_topic(config, paper)
-    slug = slugify(args.slug) if args.slug else suggest_slug(paper["title"])
-    inbox_date = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
     requested_collection = str(getattr(args, "collection", "") or "").strip()
     if requested_collection in (".", "..") or "/" in requested_collection or "\\" in requested_collection:
         raise ValueError(f"Unsafe collection name: {requested_collection}")
+    paper = fetch_one(pid)
+    if args.topic:
+        topic = resolve_topic(config, args.topic)
+    elif requested_collection:
+        # A Zotero collection is already an explicit placement decision. Do not
+        # reject a paper merely because its title does not match a configured
+        # discovery topic.
+        topic = {
+            "id": "zotero-collection",
+            "label": requested_collection,
+            "collection": requested_collection,
+        }
+    else:
+        topic = choose_topic(config, paper)
+    slug = slugify(args.slug) if args.slug else suggest_slug(paper["title"])
+    inbox_date = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
     collection = requested_collection or collection_for_topic(config, topic)
     output = (inbox_root(config) / collection).resolve()
     package = (output / f"{pid}_{slug}").resolve()
