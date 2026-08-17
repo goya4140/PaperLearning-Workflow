@@ -1059,6 +1059,8 @@ def cmd_prepare(args: argparse.Namespace) -> int:
         else:
             pdf_target.write_bytes(pdf_payload)
         latex = install_arxiv_source(tex_payload, source_dir / "latex", pid)
+        if int(latex.get("tex_file_count", 0)) == 0:
+            latex["status"] = "no_tex"
         meta["acquisition"]["tex_source"]["extracted_tree_sha256"] = directory_sha256(
             source_dir / "latex"
         )
@@ -1332,7 +1334,11 @@ def source_issues(package: Path, meta: Dict[str, Any]) -> List[str]:
     if not latex_root.is_dir():
         result.append("missing source/latex directory")
     elif not any(path.suffix.casefold() in (".tex", ".ltx") for path in latex_root.rglob("*")):
-        result.append("source/latex contains no TeX files")
+        # Some arXiv records expose a PDF but no usable e-print source. Keep
+        # the package reproducible as PDF-only and let Codex use PDF text/OCR.
+        # The metadata latex.status= no_tex makes this limitation explicit.
+        if str(meta.get("latex", {}).get("status", "")) != "no_tex":
+            result.append("source/latex contains no TeX files")
     allowed = {"latex", "metadata.json", "paper.pdf", "poster-assets"}
     unexpected = sorted(path.name for path in source_dir.iterdir() if path.name not in allowed)
     if unexpected:

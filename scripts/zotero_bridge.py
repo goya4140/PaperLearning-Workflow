@@ -13,6 +13,7 @@ import contextlib
 import datetime as dt
 import fcntl
 import json
+import os
 import re
 import subprocess
 import sys
@@ -93,9 +94,20 @@ def request(path: str, *, json_response: bool = True) -> Tuple[Any, Dict[str, st
 
 def atomic_json(path: Path, value: Dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_suffix(path.suffix + ".tmp")
-    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temp.replace(path)
+    # Use a per-process temporary file. A fixed ``state.json.tmp`` allowed a
+    # stale/duplicate LaunchAgent instance to collide with the active watcher
+    # on macOS, causing repeated EPERM failures and freezing the Zotero
+    # library version.
+    temp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    payload = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+    temp.write_text(payload, encoding="utf-8")
+    try:
+        temp.replace(path)
+    except PermissionError:
+        # Some macOS-protected folders reject rename while still permitting a
+        # direct write. Keep the bridge progressing rather than losing scans.
+        path.write_text(payload, encoding="utf-8")
+        temp.unlink(missing_ok=True)
 
 
 def load_state() -> Dict[str, Any]:
