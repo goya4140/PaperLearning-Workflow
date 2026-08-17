@@ -5,7 +5,7 @@
 
 1. 读取 `AGENTS.md`、`OUTPUT_CONTRACT.md`、`STAGE2_NOTE_CONTRACT.md`、`STAGE2_AUTOMATION_PROMPT.md`、`FEISHU_NOTE_CONTRACT.md` 和 `POSTER_GENERATION_PROMPT.md`。
 2. 确认 `metadata.placement.source`：若为 `zotero_collection`，不得按 Topic 移动目录。
-3. 运行 `stage2-context {{PACKAGE}}`，精读 PDF/TeX，一次性建立主张—证据—边界清单。
+3. 运行 `stage2-context {{PACKAGE}}`，精读 PDF/TeX，一次性建立主张—证据—边界清单。若论文没有 TeX source，切换为 PDF-only 模式，只读取 `source/paper.pdf`，不要因为缺少 TeX 中止流程。
 4. 直接依据 `FEISHU_NOTE_CONTRACT.md` 和 `90_Templates/Feishu Paper Note Template.md` 生成 `99_System/state/zotero-bridge/jobs/<arxiv-id>-feishu.md`；不要生成或补写 Obsidian Markdown。
 5. `integrations.feishu.enabled=true` 时用 `lark-cli docs +create` 创建飞书文档；按 `public_sharing` 增量设置权限并 GET 回读。失败时保留草稿和真实错误。
 6. 运行：

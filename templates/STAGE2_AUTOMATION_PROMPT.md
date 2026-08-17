@@ -5,7 +5,7 @@
 ## 执行
 
 1. 读取 `STAGE2_NOTE_CONTRACT.md`、`FEISHU_NOTE_CONTRACT.md` 和 `POSTER_GENERATION_PROMPT.md`。
-2. 运行 `stage2-context <package>`，读取 metadata、PDF、TeX 与生成的阅读导航。
+2. 运行 `stage2-context <package>`，读取 metadata、PDF、TeX 与生成的阅读导航。若 `metadata.latex.status=no_tex` 或 `source/latex` 为空，明确切换为 PDF-only 模式：只依据 `source/paper.pdf`（必要时使用 PDF 文本提取/OCR）精读，不因缺少 TeX 停止；无法从 PDF 确认的内容标记为未知。
 3. 覆盖摘要、引言、相关工作、方法、主实验、消融、局限/结论，建立主张—证据—边界清单。
 4. 直接生成 `99_System/state/zotero-bridge/jobs/<id>-feishu.md`，严格按 `FEISHU_NOTE_CONTRACT.md` 和 `90_Templates/Feishu Paper Note Template.md` 组织，不要先创建 Obsidian 长文。
 5. 创建飞书文档、设置配置中的公开权限，并用 `paperflow link` 写回 URL、token、draft path。飞书使用原生 Callout、Grid、表格、编号列表和图片块，不把 Markdown 符号原样贴入。
